@@ -21,6 +21,7 @@ import HomeScreen from '../screens/HomeScreen';
 import PlaceholderScreen from '../screens/PlaceholderScreen';
 
 import RecordFormScreen from '../screens/RecordFormScreen';
+import HistoryScreen from '../screens/HistoryScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -120,7 +121,8 @@ function Tabs() {
 
       <Tab.Screen
         name="History"
-        component={PlaceholderScreen}
+        component={HistoryScreen}
+        options={{ title: 'History' }}
       />
 
       <Tab.Screen
