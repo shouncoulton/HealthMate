@@ -1,21 +1,24 @@
-export function toYMD(date = new Date()) {
-  const year = date.getFullYear();
+const pad = (n) => String(n).padStart(2, '0');
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  const month = String(
-    date.getMonth() + 1
-  ).padStart(2, '0');
+export const toYMD = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-  const day = String(
-    date.getDate()
-  ).padStart(2, '0');
+export const fromYMD = (s) => {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
 
-  return `${year}-${month}-${day}`;
-}
+export const formatLong = (s) =>
+  fromYMD(s).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-export function fromYMD(value) {
-  const [year, month, day] = value
-    .split('-')
-    .map(Number);
+export const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
-  return new Date(year, month - 1, day);
-}
+export const daysEndingAt = (end, n) => Array.from({ length: n }, (_, i) => toYMD(addDays(end, i - (n - 1))));
+
+export const shortDay = (s) => DAYS[fromYMD(s).getDay()];
+
+export const formatShort = (s) => {
+  const d = fromYMD(s);
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+};
