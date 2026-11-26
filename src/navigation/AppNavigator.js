@@ -16,11 +16,14 @@ import {
 
 import { Ionicons } from '@expo/vector-icons';
 
+import HomeScreen from '../screens/HomeScreen';
+
 import PlaceholderScreen from '../screens/PlaceholderScreen';
 
 import RecordFormScreen from '../screens/RecordFormScreen';
 
 const Tab = createBottomTabNavigator();
+
 const Stack = createNativeStackNavigator();
 
 const COLORS = {
@@ -111,7 +114,7 @@ function Tabs() {
     >
       <Tab.Screen
         name="Home"
-        component={PlaceholderScreen}
+        component={HomeScreen}
         options={{ title: 'Today' }}
       />
 
