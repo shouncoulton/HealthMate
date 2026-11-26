@@ -1,12 +1,36 @@
 import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
 
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Pressable } from 'react-native';
+
+import {
+  NavigationContainer,
+} from '@react-navigation/native';
+
+import {
+  createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
+
+import {
+  createNativeStackNavigator,
+} from '@react-navigation/native-stack';
+
 import { Ionicons } from '@expo/vector-icons';
 
 import PlaceholderScreen from '../screens/PlaceholderScreen';
 
+import RecordFormScreen from '../screens/RecordFormScreen';
+
 const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+
+const COLORS = {
+  primary: '#1E6FD9',
+  muted: '#8993A3',
+  background: '#F4F6FA',
+  card: '#FFFFFF',
+  text: '#14181F',
+  border: '#D9DEE6',
+};
 
 const TAB_ICONS = {
   Home: 'home',
@@ -15,68 +39,136 @@ const TAB_ICONS = {
   Settings: 'settings',
 };
 
+function Tabs() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ navigation, route }) => ({
+        headerTitleAlign: 'center',
+
+        headerStyle: {
+          backgroundColor: COLORS.card,
+        },
+
+        headerTitleStyle: {
+          color: COLORS.text,
+          fontWeight: 'bold',
+        },
+
+        tabBarActiveTintColor: COLORS.primary,
+
+        tabBarInactiveTintColor: COLORS.muted,
+
+        tabBarStyle: {
+          height: 65,
+          paddingBottom: 8,
+          paddingTop: 5,
+          backgroundColor: COLORS.card,
+          borderTopColor: COLORS.border,
+        },
+
+        tabBarIcon: ({
+          focused,
+          color,
+          size,
+        }) => {
+          const icon = TAB_ICONS[route.name];
+
+          return (
+            <Ionicons
+              name={
+                focused
+                  ? icon
+                  : `${icon}-outline`
+              }
+              size={size}
+              color={color}
+            />
+          );
+        },
+
+        headerRight:
+          route.name === 'Home' ||
+          route.name === 'History'
+            ? () => (
+                <Pressable
+                  onPress={() =>
+                    navigation.navigate('RecordForm')
+                  }
+                  style={{ marginRight: 16 }}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Add health record"
+                >
+                  <Ionicons
+                    name="add-circle"
+                    size={32}
+                    color={COLORS.primary}
+                  />
+                </Pressable>
+              )
+            : undefined,
+      })}
+    >
+      <Tab.Screen
+        name="Home"
+        component={PlaceholderScreen}
+        options={{ title: 'Today' }}
+      />
+
+      <Tab.Screen
+        name="History"
+        component={PlaceholderScreen}
+      />
+
+      <Tab.Screen
+        name="Reports"
+        component={PlaceholderScreen}
+      />
+
+      <Tab.Screen
+        name="Settings"
+        component={PlaceholderScreen}
+      />
+    </Tab.Navigator>
+  );
+}
+
 export default function AppNavigator() {
   return (
     <NavigationContainer>
-      <Tab.Navigator
-        screenOptions={({ route }) => ({
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: COLORS.card,
+          },
+
+          headerTintColor: COLORS.text,
+
           headerTitleAlign: 'center',
 
-          headerStyle: {
-            backgroundColor: '#FFFFFF',
+          contentStyle: {
+            backgroundColor: COLORS.background,
           },
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-
-          tabBarActiveTintColor: '#1E6FD9',
-          tabBarInactiveTintColor: '#8993A3',
-
-          tabBarStyle: {
-            height: 65,
-            paddingBottom: 8,
-            paddingTop: 5,
-          },
-
-          tabBarIcon: ({ focused, color, size }) => {
-            const icon = TAB_ICONS[route.name];
-
-            return (
-              <Ionicons
-                name={
-                  focused
-                    ? icon
-                    : `${icon}-outline`
-                }
-                size={size}
-                color={color}
-              />
-            );
-          },
-        })}
+        }}
       >
-        <Tab.Screen
-          name="Home"
-          component={PlaceholderScreen}
-          options={{ title: 'Today' }}
+        <Stack.Screen
+          name="Tabs"
+          component={Tabs}
+          options={{
+            headerShown: false,
+          }}
         />
 
-        <Tab.Screen
-          name="History"
-          component={PlaceholderScreen}
+        <Stack.Screen
+          name="RecordForm"
+          component={RecordFormScreen}
+          options={({ route }) => ({
+            title: route.params?.record
+              ? 'Edit record'
+              : 'Add record',
+          })}
         />
-
-        <Tab.Screen
-          name="Reports"
-          component={PlaceholderScreen}
-        />
-
-        <Tab.Screen
-          name="Settings"
-          component={PlaceholderScreen}
-        />
-      </Tab.Navigator>
+      </Stack.Navigator>
     </NavigationContainer>
   );
 }
