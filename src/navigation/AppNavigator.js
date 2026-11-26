@@ -18,11 +18,10 @@ import { Ionicons } from '@expo/vector-icons';
 
 import HomeScreen from '../screens/HomeScreen';
 
-import PlaceholderScreen from '../screens/PlaceholderScreen';
-
 import RecordFormScreen from '../screens/RecordFormScreen';
 import HistoryScreen from '../screens/HistoryScreen';
 import ReportsScreen from '../screens/ReportsScreen';
+import SettingsScreen from '../screens/SettingsScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -134,7 +133,8 @@ function Tabs() {
 
       <Tab.Screen
         name="Settings"
-        component={PlaceholderScreen}
+        component={SettingsScreen}
+        options={{ title: 'Settings' }}
       />
     </Tab.Navigator>
   );
