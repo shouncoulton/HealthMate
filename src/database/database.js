@@ -9,7 +9,6 @@ export async function initDatabase(db) {
       calories REAL NOT NULL DEFAULT 0 CHECK (calories >= 0),
       water_intake INTEGER NOT NULL DEFAULT 0 CHECK (water_intake >= 0)
     );
-
     CREATE TABLE IF NOT EXISTS settings (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
